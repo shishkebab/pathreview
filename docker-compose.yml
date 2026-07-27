@@ -54,29 +54,29 @@ services:
           memory: 1G
     
     llm-proxy:
-    image: docker.litellm.ai/berriai/litellm:main-stable
-    profiles:
-      - llm
-    command:
-      - "--config=/app/config.yaml"
-      - "--port=4000"
-    ports:
-      - "127.0.0.1:4000:4000"
-    volumes:
-      - ./config/litellm.yaml:/app/config.yaml:ro
-    environment:
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
-      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
-    healthcheck:
-      test:
-        - CMD-SHELL
-        - >-
-          python3 -c "import urllib.request;
-          urllib.request.urlopen('http://localhost:4000/health/liveliness')"
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
+      image: docker.litellm.ai/berriai/litellm:main-stable
+      profiles:
+        - llm
+      command:
+        - "--config=/app/config.yaml"
+        - "--port=4000"
+      ports:
+        - "127.0.0.1:4000:4000"
+      volumes:
+        - ./config/litellm.yaml:/app/config.yaml:ro
+      environment:
+        OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+        LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      healthcheck:
+        test:
+          - CMD-SHELL
+          - >-
+            python3 -c "import urllib.request;
+            urllib.request.urlopen('http://localhost:4000/health/liveliness')"
+        interval: 10s
+        timeout: 5s
+        retries: 5
+        start_period: 30s
     # mem_limit: 512M
     # deploy:
     #   resources:

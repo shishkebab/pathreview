@@ -78,11 +78,9 @@ Under the stated assumption, the issue is understandable and the implementation 
 **Reproduction commit link:** 
 
 **Reproduction summary:**
-[1–2 sentences: How did you reproduce the issue? What did you observe?]
+On an isolated 8 GB development virtual machine, start the LiteLLM proxy with both `mem_limit` and `deploy.resources.limits.memory` disabled, verify with `docker inspect` that `HostConfig.Memory=0`, and monitor it with `docker stats` while a controlled process allocates 640 MiB inside the proxy container. The issue is successfully reproduced when the proxy exceeds the intended 512 MiB budget without an enforced ceiling, demonstrating that its memory growth can compete with PostgreSQL, Redis, Chroma, and the host; the same workload can then be repeated with a 512 MiB limit to verify containment.
 
-**PLAN.md link:** [link to PLAN.md in your fork]
-
-**Walkthrough video (recommended):** [link to your Loom video, ≤2 min — recommended, not graded]
+**PLAN.md link:** N/A — `PLAN.md` has not been created yet.
 
 **Blockers or open questions:**
-[Anything you're still uncertain about going into Week 9, or leave blank]`
+The remaining open questions are whether the maintainer considers introducing LiteLLM part of issue #130, whether 512 MiB provides enough headroom under representative proxy traffic, and whether the regression check should be implemented as a pytest configuration test or a Compose validation step in CI.
