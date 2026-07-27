@@ -1,0 +1,5 @@
+model_list:
+  - model_name: pathreview-default
+    litellm_params:
+      model: openrouter/google/gemma-3-27b-it:free
+      api_key: os.environ/OPENROUTER_API_KEY

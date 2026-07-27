@@ -72,3 +72,17 @@ GitHub lists no relationship, dependency, linked branch, or pull request. The mi
 ### Verdict
 
 Under the stated assumption, the issue is understandable and the implementation boundary is clear: enforce and validate a safe memory limit on the intended local LLM gateway without designing a new LLM architecture. I also need to establish the new Compose-validation test because no relevant test currently exists.
+
+## Week 8 — Reproduction & solution planning
+
+**Reproduction commit link:** 
+
+**Reproduction summary:**
+[1–2 sentences: How did you reproduce the issue? What did you observe?]
+
+**PLAN.md link:** [link to PLAN.md in your fork]
+
+**Walkthrough video (recommended):** [link to your Loom video, ≤2 min — recommended, not graded]
+
+**Blockers or open questions:**
+[Anything you're still uncertain about going into Week 9, or leave blank]`
