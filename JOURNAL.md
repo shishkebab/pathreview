@@ -75,12 +75,12 @@ Under the stated assumption, the issue is understandable and the implementation 
 
 ## Week 8 — Reproduction & solution planning
 
-**Reproduction commit link:** 
+**Reproduction commit link:** https://github.com/shishkebab/pathreview/commit/d815b303b2f0929f718e8b94291cdf709b71eadd
 
 **Reproduction summary:**
 On an isolated 8 GB development virtual machine, start the LiteLLM proxy with both `mem_limit` and `deploy.resources.limits.memory` disabled, verify with `docker inspect` that `HostConfig.Memory=0`, and monitor it with `docker stats` while a controlled process allocates 640 MiB inside the proxy container. The issue is successfully reproduced when the proxy exceeds the intended 512 MiB budget without an enforced ceiling, demonstrating that its memory growth can compete with PostgreSQL, Redis, Chroma, and the host; the same workload can then be repeated with a 512 MiB limit to verify containment.
 
-**PLAN.md link:** N/A — `PLAN.md` has not been created yet.
+**PLAN.md link:** https://github.com/shishkebab/pathreview/blob/fix/130-llm-proxy-oom-memory-limit/PLAN.md
 
 **Blockers or open questions:**
 The remaining open questions are whether the maintainer considers introducing LiteLLM part of issue #130, whether 512 MiB provides enough headroom under representative proxy traffic, and whether the regression check should be implemented as a pytest configuration test or a Compose validation step in CI.
